@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天友社诗集</title>
+<meta name="description" content="天友社高中诗歌存档，收录北月、文未、飏往、玄岳、夕日芳、夏霞灯、己安居士的作品与原稿。">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap row">
+<a class="brand row" href="./"><img src="mark.svg" width="37" alt="">天友社</a>
+<nav class="row"><button id="all" class="on">诗集</button><button id="saved">收藏</button><a href="#about">关于</a></nav>
+<button class="row" id="random"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>随机一首</button>
+</div></header>
+<section>
+<svg class="art" viewBox="0 0 1500 400" preserveAspectRatio="none" aria-hidden="true">
+<defs><path id="bird" d="M0 0Q7 -1 11 4Q15 -4 26 -6Q16 -2 12 7L10 7Q7 2 0 0"/></defs>
+<g fill="#243848"><use href="#bird" transform="translate(686 149) rotate(-12)"/><use href="#bird" transform="translate(742 111) scale(.73)"/><use href="#bird" transform="translate(776 121) scale(.5)"/><use href="#bird" transform="translate(811 89) scale(.56)"/><use href="#bird" transform="translate(652 133) scale(.64)"/></g>
+<g transform="translate(819 336)" fill="#223848">
+<path d="M0 -7Q30 1 77 -7L67 0H10ZM29 -4Q30 -18 49 -15Q57 -14 59 -4ZM17 -4L21 -19 24 -18 26 -4M15 -18L22 -23 29 -18Z"/>
+<path stroke="#223848" d="M26 -16L1 4M16 3h49m-43 3h18m5 0h11m-27 3h16"/></g>
+</svg>
+<div class="wrap"><h1>天友社诗集<span>存档</span></h1>
+<a href="#文未-1">碎了满天的抱负，就让星星与月亮分食。<small>—— 文未《睡》</small></a></div>
+</section>
+<main class="wrap">
+<div class="row tools"><h2 id="heading">诗作目录</h2><span id="count" aria-live="polite"></span>
+<label class="row"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" placeholder="搜索诗题、诗句或作者" aria-label="搜索诗题、诗句或作者"></label>
+</div>
+<div id="filters" class="row"></div>
+<div id="grid"></div>
+</main>
+<footer class="wrap row"><a href="#about">天友社 · 原稿与存档说明</a><a href="#">回到顶部 ↑</a></footer>
+<dialog aria-labelledby="title"><button id="close" aria-label="关闭">×</button><div id="page"></div></dialog>
+<script src="works.js"></script>
+<script src="app.js"></script>
+</html>
