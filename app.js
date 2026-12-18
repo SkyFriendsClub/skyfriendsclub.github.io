@@ -96,3 +96,22 @@ $('#share').onclick=async()=>{
   } catch { window.prompt('请复制当前页链接',url) }
 }
 refreshMarks()
+
+const root = document.documentElement
+function updateTheme(){
+  const night=root.classList.contains('night')
+  $('#theme').title=night?'切换至日间模式':'切换至夜间模式'
+  $('#theme').setAttribute('aria-pressed',night)
+  $('#theme svg').innerHTML=night?'<circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>':'<path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>'
+}
+$('#theme').onclick=()=>{
+  root.classList.add('switching')
+  root.classList.toggle('night')
+  setTimeout(()=>root.classList.remove('switching'),350)
+  try{localStorage.theme=root.classList.contains('night')?'night':'day'}catch{}
+  updateTheme()
+}
+updateTheme()
+const themesFor = id=>Object.keys(motifs).filter(t=>Object.hasOwn(motifs[t].lines,id))
+const themeLink=(t,id)=>`<a href="${poem?"../":""}imagery.html?topic=${encodeURIComponent(t)}&first=${id}">${escapeText(t)} ›</a>`
+

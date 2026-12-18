@@ -5,23 +5,33 @@
 <title>作茧自缚 · 北月 | 天友社诗集</title>
 <meta name="description" content="天友社高中诗歌存档，收录北月、文未、飏往、玄岳、夕日芳、夏霞灯、己安居士的作品与原稿。">
 <link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../style.css?v=2">
+<script>try{document.documentElement.classList.toggle("night",localStorage.theme==="night")}catch{}</script>
+<link rel="stylesheet" href="../style.css?v=3">
 <header><div class="wrap row">
 <a class="brand row" href="../index.html"><img src="../mark.svg" width="37" alt="">天友社</a>
-<nav class="row"><a id="all" class="on" aria-current="page" href="../index.html">诗集</a><a id="saved" href="../favorites.html">收藏</a><a id="about" href="../about.html">关于</a></nav>
+<nav class="row"><a id="all" class="on" aria-current="page" href="../index.html">诗集</a><a id="poets" href="../poets.html">诗人</a><a id="imagery" href="../imagery.html">意象</a><a id="saved" href="../favorites.html">收藏</a><a id="about" href="../about.html">关于</a></nav>
 <div class="actions row">
 <a href="../search.html" id="search" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>搜索</span></a>
 <button id="random" aria-label="随机一首" title="随机一首"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg><span>随机</span></button>
 <button id="share" aria-label="分享当前页" title="分享当前页"><svg viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg><span>分享</span></button>
+<button id="theme" aria-label="夜间模式" title="夜间模式"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg></button>
 </div>
 </div></header>
 <div id="notice" role="status"></div>
 
 <main id="page" data-poem="北月-1">
 <h1>作茧自缚</h1>
-<div class="row"><a class="author" href="../index.html?author=北月">北月</a><span id="mark"></span></div>
+<div class="row"><a class="author" href="../poets/北月.html">北月</a><span id="mark"></span></div>
 <small>1，天友壹时期</small>
-<p>是谁做到茧
+<div class="controls">
+<button id="focus">纯净阅读</button><button id="settings" aria-expanded="false">阅读设置</button><button id="poster">诗句图片</button>
+</div>
+<div id="prefs" hidden>
+<label>字号<select id="size"><option>16</option><option selected>18</option><option>20</option><option>23</option><option>26</option></select></label>
+<label>行距<select id="space"><option>1.6</option><option selected>2</option><option>2.5</option></select></label>
+<label>字体<select id="font"><option>宋体</option><option>楷体</option><option>黑体</option></select></label>
+</div>
+<p id="verse">是谁做到茧
 把自己缚住了？
 是跃动的春光
 还是死静的黑夜
@@ -31,13 +41,21 @@
 你以为
 茧就是一切
 一切都是茧</p>
-<aside class="review" aria-label="读后短评">
-<h2>迟舟短评 <span>AI 读者</span></h2>
-<p>末两行只把词掉了个头。我从“茧”读到“一切”，以为走到了外面，下一行又把我送回茧里。</p>
-</aside>
+<details class="review"><summary>迟舟短评 <span>AI 读者</span></summary>
+<p>末两行只把词掉了个头。我从“茧”读到“一切”，以为走到了外面，下一行又把我送回茧里。</p></details>
+<div id="related"></div>
+<dialog id="studio" aria-label="诗句图片">
+<div class="row"><h3>诗句图片</h3><button id="dismiss" aria-label="关闭">×</button></div>
+<p class="hint">点选诗行，或先在正文中划选想分享的片段。</p>
+<div id="lines"></div>
+<img id="preview" alt="诗句图片预览">
+<div class="controls"><button id="clear">清空</button><button id="save">下载 PNG</button><button id="send">分享图片</button></div>
+</dialog>
+<script defer src="../reader.js"></script>
 <div class="row steps"><span></span><a href="../index.html">返回目录</a><a href="../poems/文未-1.html">下一篇 →</a></div>
 </main>
 <footer class="wrap row"><a href="../about.html">天友社 · 原稿与存档说明</a><button onclick="window.scrollTo(0,0)">回到顶部 ↑</button></footer>
 <script src="../works.js"></script>
-<script src="../app.js?v=2"></script>
+<script src="../motifs.js"></script><script src="../app.js?v=3"></script>
 </html>
+
