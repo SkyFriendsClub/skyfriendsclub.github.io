@@ -1,7 +1,7 @@
 @font-face{font-family:brush;src:url(brush.ttf)}
 :root{color:#203949;background:#faf9f5;font:16px "Songti SC","STSong",SimSun,serif;--red:#b84733;--line:#dcded9}
 *{box-sizing:border-box}
-body,h1,h2,h3,p{margin:0}
+body,section h1,h2,h3,p{margin:0}
 button,a,input{color:inherit;font:inherit;border:0;background:none;text-decoration:none;padding:0}
 button,a{cursor:pointer}
 a:hover,button:hover{color:var(--red)}
@@ -14,11 +14,10 @@ header>div{height:74px;justify-content:space-between}
 nav{gap:46px}
 nav>*{padding:10px 2px;font-weight:bold;letter-spacing:2px;border-bottom:2px solid transparent}
 nav .on{color:var(--red);border-color:currentColor}
-#random{gap:9px;border:1px solid #aeb9bc;padding:10px 17px;border-radius:24px;font-size:15px}
 section{position:relative;isolation:isolate;background:url(lake.webp) center/100% 100%;height:clamp(300px,25vw,480px);display:flex;overflow:hidden}
 .art{position:absolute;width:100%;height:100%;z-index:-1}
-h1{font:clamp(60px,5.9vw,96px)/1.22 brush;letter-spacing:.08em;color:#152f40;margin:0 0 22px -.04em}
-h1 span{display:inline-block;vertical-align:middle;writing-mode:vertical-rl;font:16px/1 STKaiti,KaiTi,serif;letter-spacing:3px;color:var(--red);border:2px solid;border-radius:4px;padding:4px 2px 1px;transform:rotate(4deg)}
+section h1{font:clamp(60px,5.9vw,96px)/1.22 brush;letter-spacing:.08em;color:#152f40;margin:0 0 22px -.04em}
+section h1 span{display:inline-block;vertical-align:middle;writing-mode:vertical-rl;font:16px/1 STKaiti,KaiTi,serif;letter-spacing:3px;color:var(--red);border:2px solid;border-radius:4px;padding:4px 2px 1px;transform:rotate(4deg)}
 section a{font:clamp(17px,1.38vw,23px) STKaiti,KaiTi,serif;letter-spacing:.06em}
 small{display:block;color:#516573;margin-top:15px;font-size:.84em}
 .tools{margin:38px 0 21px;gap:16px}
@@ -39,15 +38,10 @@ h3{font-size:23px;margin-right:26px;letter-spacing:1px;line-height:1.45;overflow
 .author{display:block;color:var(--red);margin:9px 0 18px;font-size:15px;letter-spacing:2px}
 article p{font-size:16px;line-height:1.95;color:#50616b;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .book{width:42px;height:42px;color:#83929a}
-article .book,#close{position:absolute;right:13px;top:18px}
+article .book{position:absolute;right:13px;top:18px}
 .book[aria-pressed=true] svg{color:var(--red);fill:currentColor}
 footer,.steps{justify-content:space-between;margin-top:40px!important;padding:26px 0;border-top:1px solid var(--line)}
 #grid>p{grid-column:1/-1;padding:55px 0;text-align:center}
-dialog{width:min(680px,94vw);max-height:90dvh;padding:0;border:none;border-radius:10px;background:#fffefa;color:inherit}
-body:has(dialog[open]){overflow:hidden}
-dialog::backdrop{background:#122b3bb0}
-#page{padding:50px 9% 8px;overflow-wrap:anywhere}
-#close{font:28px Arial;width:40px;top:9px}
 #page p{white-space:pre-wrap;line-height:2.12;font-size:18px;margin:24px 0}
 #page a{color:var(--red);display:inline-block;padding:9px 6px}
 #page .row{gap:12px}
@@ -62,14 +56,12 @@ header>div{height:61px}
 .brand img{width:27px}
 nav{gap:14px;font-size:14px}
 nav>*{letter-spacing:0}
-#random{font-size:13px;padding:7px 9px;gap:4px}
-#random svg{width:14px}
 section{height:301px;background-size:780px 208px;background-position:66% bottom;background-repeat:no-repeat}
 section:before{content:"";position:absolute;inset:0;background:linear-gradient(#faf9f5 20%,transparent 48%),linear-gradient(90deg,#faf9f5 0%,transparent 75%);z-index:-1}
 .art use{display:none}.art{width:780px;height:208px;bottom:0;left:calc(66% - 515px)}
 section .wrap{margin-top:23px}
-h1{font-size:45px;margin-bottom:13px}
-h1 span{font-size:11px}
+section h1{font-size:45px;margin-bottom:13px}
+section h1 span{font-size:11px}
 section a{font-size:15px;letter-spacing:0;text-shadow:0 0 4px white}
 .tools{margin:26px 0 16px;flex-wrap:wrap;gap:12px}
 h2{font-size:23px}
@@ -81,5 +73,37 @@ article a{padding:20px}
 #page{padding:50px 6% 4px}
 #page p{font-size:16px}
 }
-@media(max-width:380px){#random svg,.brand img{display:none}nav{gap:9px}}
+@media(max-width:380px){.brand img{display:none}nav{gap:9px}}
 
+header{border-bottom:1px solid var(--line)}
+header>div{justify-content:flex-start}
+nav{margin-left:7%}
+.actions{margin-left:auto;gap:20px}
+.actions>*{display:flex;align-items:center;gap:7px;font:15px system-ui;min-height:42px;justify-content:center}
+.actions .on{color:var(--red)}
+#notice:not(:empty){position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 20px;background:#203949;color:white;border-radius:8px;z-index:2;font:15px system-ui}
+#page{width:min(90%,680px);margin:55px auto;min-height:60vh}
+#page h1{font-size:clamp(27px,4vw,37px);line-height:1.5;letter-spacing:.06em;margin:0}
+#page .author{margin:0;padding-left:0}
+#page .steps a{padding:8px 0;font-size:16px}
+#page small:empty{display:none}
+#page p{white-space:pre-wrap}
+#mark{display:flex}
+.hint{color:#536671;margin-bottom:20px;line-height:1.7}
+label{width:100%;margin-bottom:24px;padding:15px 20px;background:white}
+input{flex:1;font-size:16px}
+@media(max-width:950px){
+nav{gap:24px;margin-left:5%}
+.actions{gap:13px}
+}
+@media(max-width:700px){
+.actions span{display:none}
+.actions{gap:0}
+.actions>*{width:36px}
+nav{margin-left:auto;gap:13px}
+#page{margin:32px auto;padding:0 3%}
+}
+@media(max-width:380px){
+nav{gap:8px}
+.actions>*{width:32px}
+}

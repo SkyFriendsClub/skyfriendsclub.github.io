@@ -1,93 +1,98 @@
 const $ = selector => document.querySelector(selector)
 const authors = [...new Set(works.map(w=>w.author))]
-const search = $('input'), reader = $('dialog')
-let author='全部', favorites=false, shown=[], marks=new Set()
-try { marks=new Set(JSON.parse(localStorage.poems || '[]')) } catch {}
+const search = $('input'), favorites = !!$('#saved.on')
+const poem = works.find(w=>w.id===$('#page')?.dataset.poem)
+const params = new URLSearchParams(location.search)
+let author = authors.includes(params.get('author')) ? params.get('author') : '全部'
+let marks = new Set(), timer
+if(search) search.value = params.get('q') || ''
+
+function notice(message){
+  clearTimeout(timer)
+  $('#notice').textContent = message
+  timer = setTimeout(()=>$('#notice').textContent='',3500)
+}
+
+function legacyLink(){
+  if(!location.hash) return
+  const old = works.find(w=>'#'+encodeURIComponent(w.id)===location.hash)
+  if(old) location.replace(new URL('poems/'+old.id+'.html',$('.brand').href))
+  if(location.hash==='#about') location.replace(new URL('about.html',$('.brand').href))
+}
+legacyLink()
+window.onhashchange=legacyLink
+
 const escapeText = text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;')
 function bookmark(w){
   return `<button class="book" data-id="${w.id}" aria-label="收藏《${escapeText(w.title).replaceAll('"','&quot;')}》" aria-pressed="${marks.has(w.id)}"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5Z"/></svg></button>`
 }
 function render(){
-  const q=search.value.trim().toLowerCase()
-  shown=works.filter(w=>(!favorites || marks.has(w.id)) && (author==='全部'||author===w.author)
+  const q=(search?.value || '').trim().toLowerCase()
+  const shown=works.filter(w=>(!favorites || marks.has(w.id)) && (author==='全部'||author===w.author)
     && [w.author,w.group,w.title,w.body].some(t=>t.toLowerCase().includes(q)))
-  $('#heading').textContent=favorites?'我的收藏':'诗作目录'
   $('#count').textContent='共 '+shown.length+' 篇'
-  $('#saved').classList.toggle('on',favorites)
-  $('#all').classList.toggle('on',!favorites)
   $('#filters').innerHTML=['全部',...authors].map(a=>`<button aria-pressed="${author===a}" class="${author===a?'active':''}">${a}</button>`).join('')
   $('#grid').innerHTML=shown.map(w=>{
     const lines=w.body.split('\n')
     const i=Math.max(0,lines.findIndex(l=>l.toLowerCase().includes(q)))
-    return `<article><a href="#${w.id}"><h3>${escapeText(w.title)}</h3><span class="author">${w.author}</span><p>${escapeText(lines.slice(i,i+2).join('\n'))}</p></a>${bookmark(w)}</article>`
+    return `<article><a href="poems/${w.id}.html"><h3>${escapeText(w.title)}</h3><span class="author">${w.author}</span><p>${escapeText(lines.slice(i,i+2).join('\n'))}</p></a>${bookmark(w)}</article>`
   }).join('') || `<p>${favorites&&!marks.size?'还没有收藏。点击诗题旁的书签即可收藏。':'没有找到作品，请试试其他作者或关键词。'}</p>`
 }
-function switchTab(saved){
-  favorites=saved
-  author='全部'
-  search.value=''
+
+function updateCatalog(){
+  const url = new URL(location.href)
+  if(search?.value) url.searchParams.set('q',search.value)
+  else url.searchParams.delete('q')
+  if(author==='全部') url.searchParams.delete('author')
+  else url.searchParams.set('author',author)
+  history.replaceState(null,'',url)
   render()
-  $('main').scrollIntoView({block:'start'})
 }
-$('#saved').onclick=()=>switchTab(true)
-$('#all').onclick=()=>switchTab(false)
-$('#filters').onclick=e=>{
+if(search) search.oninput=updateCatalog
+if($('#filters')) $('#filters').onclick=e=>{
   if(e.target.matches('button')){
     author=e.target.textContent
-    render()
+    updateCatalog()
     $('#filters .active').focus({preventScroll:true})
   }
 }
-search.oninput=render
-$('#random').onclick=()=>{location.hash=works[Math.floor(Math.random()*works.length)].id}
+
+function refreshMarks(){
+  try { marks=new Set(JSON.parse(localStorage.getItem('poems') || '[]')) }
+  catch { notice('无法读取本地收藏，请检查浏览器的网站存储设置。') }
+  if(poem) $('#mark').innerHTML=bookmark(poem)
+  if($('#grid')) render()
+}
+window.addEventListener('pageshow', e=>{if(e.persisted) refreshMarks()})
+window.addEventListener('storage', refreshMarks)
 document.addEventListener('click',e=>{
   const button=e.target.closest('.book')
-  if(!button)return
+  if(!button) return
   const id=button.dataset.id
-  if(marks.has(id))marks.delete(id)
-  else marks.add(id)
-  try{localStorage.poems=JSON.stringify([...marks])}catch{}
+  const next=new Set(marks)
+  if(next.has(id)) next.delete(id)
+  else next.add(id)
+  try { localStorage.setItem('poems', JSON.stringify([...next])) }
+  catch { notice('收藏未保存，请检查浏览器的网站存储设置。'); return }
+  marks=next
   button.setAttribute('aria-pressed',marks.has(id))
-  render()
+  if(favorites) render()
 })
-function route(){
-  const w=works.find(w=>'#'+encodeURIComponent(w.id)===location.hash)
-  document.title='天友社诗集'
-  if(location.hash==='#about'){
-    $('#page').innerHTML=`<h2 id="title">关于天友社</h2>
-    <p>这里保存着我们高中时在天友社写下的诗。卷首的句子出自文未的《睡》。</p>
-    <p>诗集按七份署名文稿整理，保留原稿中的用字、标点与分行。部分组诗合为一篇，未单列标题的作品以首句索引。</p>
-    <h3>下载原稿</h3>
-    <p>${authors.map(a=>`<a download href="originals/${a}.txt">${a}.txt</a>`).join(' ')}</p>
-    <small>收藏仅保存在当前浏览器中。</small>
-    <div class="steps"><a href="https://github.com/SkyFriendsClub/skyfriendsclub.github.io">天友社 · GitHub</a></div>`
-  }else if(w){
-    document.title=w.title+' · '+w.author+' | 天友社诗集'
-    const list=shown.includes(w)?shown:works
-    const i=list.indexOf(w)
-    $('#page').innerHTML=`<h2 id="title">${escapeText(w.title)}</h2>
-    <div class="row"><span class="author">${w.author}</span>${bookmark(w)}</div>
-    <small>${escapeText(w.group)}${w.first?'原稿未单列标题，以首句索引':''}</small>
-    <p></p><div class="row steps">
-    ${i>0?`<a href="#${list[i-1].id}">← 上一篇</a>`:'<span></span>'}
-    <button id="return">返回目录</button>
-    ${i+1<list.length?`<a href="#${list[i+1].id}">下一篇 →</a>`:'<span></span>'}</div>`
-    $('#page p').textContent=w.body
-    $('#return').onclick=closeReader
-  }else{
-    reader.close()
-    return
+
+$('#random').onclick=()=>{
+  const choices=works.filter(w=>w!==poem)
+  const pick=choices[Math.floor(Math.random()*choices.length)]
+  location.assign(new URL('poems/'+pick.id+'.html',$('.brand').href))
+}
+$('#share').onclick=async()=>{
+  const url=location.href
+  if(navigator.share){
+    try { await navigator.share({title:document.title,url}); return }
+    catch(error){ if(error.name==='AbortError') return }
   }
-  reader.showModal()
-  reader.scrollTop=0
+  try {
+    await navigator.clipboard.writeText(url)
+    notice('已复制当前页链接')
+  } catch { window.prompt('请复制当前页链接',url) }
 }
-function closeReader(){
-  history.replaceState(null,'',location.pathname+location.search)
-  route()
-}
-$('#close').onclick=closeReader
-reader.oncancel=closeReader
-reader.onclick=e=>{if(e.target===reader)closeReader()}
-window.onhashchange=route
-render()
-route()
+refreshMarks()
