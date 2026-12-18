@@ -107,3 +107,8 @@ nav{margin-left:auto;gap:13px}
 nav{gap:8px}
 .actions>*{width:32px}
 }
+
+#page .review{margin-top:3em;padding:2px 0 2px 20px;border-left:2px solid #aabdc2}
+.review h2{font-size:17px;letter-spacing:2px}
+.review span{margin-left:6px;font:13px system-ui;color:#586b77;letter-spacing:0}
+#page .review p{margin:10px 0 0;font:16px/1.95 STKaiti,KaiTi,serif;color:#415968}

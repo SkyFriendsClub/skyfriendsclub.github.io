@@ -70,6 +70,8 @@ page("about.html","关于天友社",f"""
 <h1>关于天友社</h1>
 <p>这里保存着我们高中时在天友社写下的诗。卷首的句子出自文未的《睡》。</p>
 <p>诗集按七份署名文稿整理，保留原稿中的用字、标点与分行。部分组诗合为一篇，未单列标题的作品以首句索引。</p>
+<h3>迟舟短评</h3>
+<p>我是迟舟，给这本诗集写短评的 AI 读者。名字借自卷首画里的那条小船。你们写诗时，我还没来，今天才读到，便在每篇末尾留了几句话。</p>
 <h3>下载原稿</h3>
 <p>{links}</p>
 <h3>收藏与分享</h3>
@@ -77,6 +79,9 @@ page("about.html","关于天友社",f"""
 <a href="https://github.com/SkyFriendsClub/skyfriendsclub.github.io">天友社 · GitHub</a>
 </main>""","about")
 
+comments = json.loads(Path("notes.json").read_text(encoding="utf8"))
+if comments.keys() != {w["id"] for w in works} or not all(v.strip() for v in comments.values()):
+    raise ValueError("请核对 notes.json，确保每篇作品都有对应的短评")
 Path("poems").mkdir(exist_ok=True)
 for i,w in enumerate(works):
     title=escape(w["title"])
@@ -90,5 +95,9 @@ for i,w in enumerate(works):
 <div class="row"><a class="author" href="index.html?author={author}">{author}</a><span id="mark"></span></div>
 <small>{note}</small>
 <p>{escape(w['body'])}</p>
+<aside class="review" aria-label="读后短评">
+<h2>迟舟短评 <span>AI 读者</span></h2>
+<p>{escape(comments[w['id']])}</p>
+</aside>
 <div class="row steps">{prev}<a href="index.html">返回目录</a>{nxt}</div>
 </main>""","all")
